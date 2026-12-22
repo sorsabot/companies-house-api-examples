@@ -1,0 +1,22 @@
+{
+  "object": "list",
+  "query": "INVENTED EXAMPLE",
+  "address_countries": [],
+  "jurisdiction": "GB",
+  "data": [
+    {
+      "id": "co_00000000000000000invented1",
+      "object": "company",
+      "lifecycle": { "status": "active" },
+      "name": "INVENTED EXAMPLE LIMITED",
+      "country_code": "GB",
+      "company_status": { "local_name": "Active", "category": "active" },
+      "company_type": "ltd",
+      "legal_form": "ltd",
+      "branch": false,
+      "as_of_date": "2026-12-01"
+    }
+  ],
+  "next_cursor": null,
+  "attribution": "Powered by Coragrid"
+}

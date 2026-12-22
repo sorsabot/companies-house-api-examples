@@ -1,0 +1,31 @@
+{
+  "active_count": 2,
+  "etag": "invented-etag",
+  "items": [
+    {
+      "appointed_on": "2020-01-02",
+      "links": { "self": "/company/ZZ000001/appointments/invented-1" },
+      "name": "INVENTED SECRETARIES LIMITED",
+      "officer_role": "corporate-secretary"
+    },
+    {
+      "appointed_on": "2021-03-04",
+      "links": { "self": "/company/ZZ000001/appointments/invented-2" },
+      "name": "INVENTED DIRECTORS LIMITED",
+      "officer_role": "corporate-director"
+    },
+    {
+      "appointed_on": "2020-01-02",
+      "links": { "self": "/company/ZZ000001/appointments/invented-3" },
+      "name": "INVENTED NOMINEES LIMITED",
+      "officer_role": "corporate-nominee-director",
+      "resigned_on": "2021-03-04"
+    }
+  ],
+  "items_per_page": 35,
+  "kind": "officer-list",
+  "links": { "self": "/company/ZZ000001/officers" },
+  "resigned_count": 1,
+  "start_index": 0,
+  "total_results": 3
+}

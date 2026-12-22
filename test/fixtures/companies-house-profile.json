@@ -1,0 +1,51 @@
+{
+  "accounts": {
+    "accounting_reference_date": { "day": 31, "month": 12 },
+    "last_accounts": {
+      "period_end_on": "2025-12-31",
+      "period_start_on": "2025-01-01",
+      "type": "micro-entity"
+    },
+    "next_accounts": {
+      "due_on": "2027-09-30",
+      "overdue": false,
+      "period_end_on": "2026-12-31",
+      "period_start_on": "2026-01-01"
+    }
+  },
+  "can_file": true,
+  "company_name": "INVENTED EXAMPLE LIMITED",
+  "company_number": "ZZ000001",
+  "company_status": "active",
+  "confirmation_statement": {
+    "last_made_up_to": "2026-01-01",
+    "next_due": "2027-01-15",
+    "next_made_up_to": "2027-01-01",
+    "overdue": false
+  },
+  "date_of_creation": "2020-01-02",
+  "etag": "invented-etag",
+  "jurisdiction": "england-wales",
+  "links": {
+    "filing_history": "/company/ZZ000001/filing-history",
+    "officers": "/company/ZZ000001/officers",
+    "persons_with_significant_control": "/company/ZZ000001/persons-with-significant-control",
+    "self": "/company/ZZ000001"
+  },
+  "previous_company_names": [
+    {
+      "ceased_on": "2021-03-04",
+      "effective_from": "2020-01-02",
+      "name": "INVENTED FORMER NAME LIMITED"
+    }
+  ],
+  "registered_office_address": {
+    "address_line_1": "1 Invented Street",
+    "country": "England",
+    "locality": "Exampletown",
+    "postal_code": "ZZ1 1ZZ"
+  },
+  "sic_codes": ["62012", "62020"],
+  "type": "ltd",
+  "undeliverable_registered_office_address": false
+}

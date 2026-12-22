@@ -1,0 +1,15 @@
+{
+  "object": "company_officer_list",
+  "requested_company_id": "co_00000000000000000invented1",
+  "company_id": "co_00000000000000000invented1",
+  "data": [
+    {
+      "object": "company_officer",
+      "name": "INVENTED DIRECTORS LIMITED",
+      "roles": ["Corporate Director"],
+      "appointed_on": "2021-03-04"
+    }
+  ],
+  "has_more": false,
+  "attribution": "Powered by Coragrid"
+}

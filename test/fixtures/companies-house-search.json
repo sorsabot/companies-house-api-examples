@@ -1,0 +1,46 @@
+{
+  "etag": "invented-etag",
+  "items": [
+    {
+      "address": {
+        "address_line_1": "1 Invented Street",
+        "country": "England",
+        "locality": "Exampletown",
+        "postal_code": "ZZ1 1ZZ"
+      },
+      "address_snippet": "1 Invented Street, Exampletown, England, ZZ1 1ZZ",
+      "company_number": "ZZ000001",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2020-01-02",
+      "description": "ZZ000001 - Incorporated on 2 January 2020",
+      "description_identifier": ["incorporated-on"],
+      "kind": "searchresults#company",
+      "links": { "self": "/company/ZZ000001" },
+      "title": "INVENTED EXAMPLE LIMITED"
+    },
+    {
+      "address": {
+        "address_line_1": "2 Invented Street",
+        "country": "Scotland",
+        "locality": "Exampletown",
+        "postal_code": "ZZ1 2ZZ"
+      },
+      "address_snippet": "2 Invented Street, Exampletown, Scotland, ZZ1 2ZZ",
+      "company_number": "ZZ000002",
+      "company_status": "dissolved",
+      "company_type": "llp",
+      "date_of_cessation": "2024-05-06",
+      "date_of_creation": "2015-06-07",
+      "description": "ZZ000002 - Dissolved on 6 May 2024",
+      "description_identifier": ["dissolved-on"],
+      "kind": "searchresults#company",
+      "links": { "self": "/company/ZZ000002" },
+      "title": "INVENTED EXAMPLE PARTNERS LLP"
+    }
+  ],
+  "items_per_page": 10,
+  "kind": "search#companies",
+  "start_index": 0,
+  "total_results": 2
+}

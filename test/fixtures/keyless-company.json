@@ -1,0 +1,37 @@
+{
+  "data": {
+    "id": "co_00000000000000000invented1",
+    "object": "company",
+    "lifecycle": { "status": "active" },
+    "name": "INVENTED EXAMPLE LIMITED",
+    "country_code": "GB",
+    "company_status": { "local_name": "Active", "category": "active" },
+    "company_type": "ltd",
+    "legal_form": "ltd",
+    "branch": false,
+    "as_of_date": "2026-12-01",
+    "identifiers": [
+      {
+        "scheme": "national_registry_number",
+        "value": "ZZ000001",
+        "country_scope": "GB",
+        "role": "root",
+        "status": "active"
+      }
+    ],
+    "classifications": [
+      {
+        "scheme": "uk_sic_2008",
+        "code": "62012",
+        "label": "Business and domestic software development",
+        "is_primary": true
+      }
+    ],
+    "register_check": {
+      "status": "completed",
+      "outcome": "verified",
+      "checked_at": "2026-12-01T00:00:00Z"
+    }
+  },
+  "attribution": "Powered by Coragrid"
+}
