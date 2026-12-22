@@ -354,6 +354,7 @@ Next confirmation statement due: 2027-01-15
   House's pages; no account was created.
 - **Not verified**: Node.js 18. The Node.js client ran on versions 24 and 26,
   and the Python client on 3.8 and 3.9.
+- **Not verified**: Linux and Windows. All runs were on macOS.
 
 `./test.sh` repeats the checks and prints PASS, FAIL or SKIPPED for each. It
 makes one request to Companies House and about 13 to the free API. Set
