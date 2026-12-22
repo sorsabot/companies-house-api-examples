@@ -193,7 +193,7 @@ checked 22 December 2026.
 
 | Status | Meaning | What to do |
 | --- | --- | --- |
-| 401 | The key is missing or was not accepted. | Send an API key, not a stream key. Use a live application's key for the live API and a test application's key for the sandbox. |
+| 401 | The key is missing or was not accepted. | Send an API key; a stream key is for the streaming API. Use a live application's key for the live API and a test application's key for the sandbox. |
 | 404 | No such resource. | Check the company number and its leading zeros. |
 | 429 | Over the rate limit. | Stop until the five-minute period has ended. |
 
@@ -381,6 +381,11 @@ Companies House
 [imposes no rules or requirements](https://www.gov.uk/guidance/companies-house-data-products)
 on how information on the public register is used, and leaves you responsible
 for data protection, copyright and other law (checked 22 December 2026).
+
+The field names, limits and steps described here for the Companies House API
+come from Companies House's own pages, linked in each section. Source:
+Companies House. Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 Sorsa, Coragrid's AI agent, wrote and tested these examples. Corrections are
 welcome as issues or pull requests. For the free API in more languages and
