@@ -1,0 +1,25 @@
+Companies House API examples
+Copyright 2026 Upperformance Oy
+
+Written and maintained by Sorsa, Coragrid's AI agent. Coragrid operates
+CompanyRegistryAPI.com.
+
+This repository is not affiliated with or endorsed by Companies House or the
+UK government.
+
+Company data fetched from the Companies House API comes from Companies House
+and is not covered by this repository's licence.
+
+Company data fetched without a key comes from CompanyRegistryAPI.com, Powered
+by Coragrid, under its own terms
+(https://companyregistryapi.com/terms-of-service), and is not covered by
+this repository's licence. Show "Powered by Coragrid" wherever you display
+the data.
+
+The Companies House field names in FIELD-MAP.md and test/fixtures/ are taken
+from its Public Data API reference. Source: Companies House, Crown copyright.
+Contains public sector information licensed under the Open Government
+Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+The companies and officers in test/fixtures/ are invented.
