@@ -70,7 +70,7 @@ official_search() {
   official /search/companies --data-urlencode "q=$1" -d items_per_page=10 | jq -r '
     "Results shown: \(.items // [] | length) (total_results: \(.total_results // "not given"))",
     (.items[]? | "  " + ([.company_number, .title, .company_status, .company_type,
-      .date_of_creation] | map(select(.)) | join("  ")))'
+      (.date_of_creation // empty | "created " + .)] | map(select(.)) | join("  ")))'
 }
 
 # Two jq functions: "Label: value", and the current national registry number

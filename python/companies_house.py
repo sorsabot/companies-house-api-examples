@@ -197,7 +197,8 @@ def official(args, key):
             len(items), page.get("total_results", "not given")))
         for item in items:
             row(item["company_number"], item["title"], item.get("company_status"),
-                item.get("company_type"), item.get("date_of_creation"))
+                item.get("company_type"),
+                item.get("date_of_creation") and "created " + item["date_of_creation"])
 
     elif args.command == "profile":
         company = api.profile(args.value)
@@ -306,6 +307,7 @@ def main():
         if not re.match(r"^(co_[0-9a-z]{26}|[0-9A-Z]+)$", args.value):
             parser.error("give a company number such as 00445790")
 
+    sys.stdout.reconfigure(line_buffering=True)  # keep output and errors in order
     try:
         return official(args, key) if source == "companies-house" else keyless(args)
     except ApiError as error:

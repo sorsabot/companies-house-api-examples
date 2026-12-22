@@ -92,7 +92,7 @@ async function official(command, value, key, noNames) {
     );
     for (const item of items) {
       row(item.company_number, item.title, item.company_status, item.company_type,
-        item.date_of_creation);
+        item.date_of_creation && `created ${item.date_of_creation}`);
     }
   } else if (command === "profile") {
     const company = await companiesHouse(key, `/company/${value}`);

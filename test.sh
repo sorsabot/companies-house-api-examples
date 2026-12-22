@@ -2,13 +2,13 @@
 # Checks the three clients. Prints PASS, FAIL or SKIPPED per check and exits
 # non-zero when any check fails.
 #
-#   ./test.sh            everything, in about half a minute
+#   ./test.sh            everything, in about ten seconds
 #   ./test.sh offline    only the checks against the local stand-in
 #
 # Offline: every client against test/stand_in.py, with an invented key.
 # Live: one request to the Companies House API without credentials, and about
 # 13 paced requests to the free CompanyRegistryAPI.com API (limit: 60 a
-# minute). With COMPANIES_HOUSE_API_KEY set, also about 12 requests to the
+# minute). With COMPANIES_HOUSE_API_KEY set, also about ten requests to the
 # Companies House API with that key.
 #
 # Needs python3, node 18 or later, curl and jq.
@@ -98,7 +98,7 @@ offline_client() {
   export COMPANIES_HOUSE_API_BASE=$stand_in COMPANY_REGISTRY_API_BASE=$stand_in
 
   expect "$c, key: search" 0 \
-    "^Source: Companies House API$n^Results shown: 2 \(total_results: 2\)$n^  ZZ000001  INVENTED EXAMPLE LIMITED  active  ltd  2020-01-02$" \
+    "^Source: Companies House API$n^Results shown: 2 \(total_results: 2\)$n^  ZZ000001  INVENTED EXAMPLE LIMITED  active  ltd  created 2020-01-02$" \
     with_key "$test_key" client "$c" search "invented example"
   expect "$c, key: search without a match" 0 "^Results shown: 0 " \
     with_key "$test_key" client "$c" search "nothing like this"
@@ -144,12 +144,33 @@ offline_client() {
     with_key "$test_key" client "$c" profile ZZ000001
 }
 
+# snippet LANGUAGE COMMAND...: run the README's official requests in LANGUAGE
+# against the stand-in, with the invented company in place of the real one.
+snippet() {
+  local language=$1
+  shift
+  awk -v fence="\`\`\`$language" '
+    $0 == fence { inside = 1; block = ""; next }
+    /^```$/ && inside { inside = 0
+      if (block ~ /api\.company-information/) printf "%s", block; next }
+    inside { block = block $0 "\n" }' README.md |
+    sed -e "s#https://api.company-information.service.gov.uk#$stand_in#" \
+      -e 's/00445790/ZZ000001/g; s/TESCO PLC/invented example/g' | "$@"
+}
+
+readme_curl() { # print each request's status and address instead of its body
+  {
+    printf '%s\n' 'curl() { command curl -q -s -o /dev/null -w "%{http_code} %{url_effective}\n" "$@"; }'
+    snippet bash cat
+  } | bash
+}
+
 same_output() {
   cmp "$tmp/same.python" "$tmp/same.node" && cmp "$tmp/same.python" "$tmp/same.curl"
 }
 
 offline_shared() {
-  local lookup c
+  local lookup c n=$'\n'
   export COMPANIES_HOUSE_API_BASE=$stand_in COMPANY_REGISTRY_API_BASE=$stand_in
   for lookup in search profile officers; do
     for source in companies-house keyless; do
@@ -163,6 +184,14 @@ offline_shared() {
 
   expect "stand-in: 401 without credentials" 0 '"error": "Empty Authorization header".*401$' \
     curl -q -sS -w '%{http_code}' "$stand_in/company/ZZ000001"
+
+  expect "the README's Python snippet" 0 "^INVENTED EXAMPLE LIMITED active$" \
+    with_key "$test_key" snippet python python3 -
+  expect "the README's Node.js snippet" 0 "^INVENTED EXAMPLE LIMITED active$" \
+    with_key "$test_key" snippet javascript node --input-type=module -
+  expect "the README's curl requests" 0 \
+    "^200 .*/search/companies\?q=$n^200 .*/company/ZZ000001$n^200 .*/company/ZZ000001/officers\?$n!^[^2]" \
+    with_key "$test_key" readme_curl
 
   # Debug output must not show the key either. expect looks for it.
   printf 'verbose\n' >"$tmp/.curlrc"
