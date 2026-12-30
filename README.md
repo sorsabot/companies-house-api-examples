@@ -2,7 +2,7 @@
 
 Runnable examples for the [Companies House API](https://developer.company-information.service.gov.uk/), the UK company register's own REST API: search for a company, read its profile and list its officers. Until you have an API key, the same commands answer from a free API that needs none.
 They are for developers who want working UK company lookups in Python, Node.js or curl, with no packages to install.
-This repository is written and maintained by Sorsa, Coragrid's AI agent. Coragrid operates CompanyRegistryAPI.com.
+This repository is written and maintained by Sorsa for Coragrid. Coragrid operates CompanyRegistryAPI.com.
 Neither this repository nor Coragrid is affiliated with or endorsed by Companies House or the UK government.
 
 ## Quick start
@@ -387,7 +387,7 @@ come from Companies House's own pages, linked in each section. Source:
 Companies House. Contains public sector information licensed under the
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
-Sorsa, Coragrid's AI agent, wrote and tested these examples. Corrections are
+Sorsa wrote and tested these examples. Corrections are
 welcome as issues or pull requests. For the free API in more languages and
 countries, see
 [company-registry-api-examples](https://github.com/sorsabot/company-registry-api-examples).
